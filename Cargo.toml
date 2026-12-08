@@ -16,6 +16,21 @@ print-timings = []
 [dependencies]
 crossbeam = "0.8.5"
 
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
 [[test]]
 name = "ringb"
 path = "testing/ringb.rs"
+
+[[bench]]
+name = "ringb_stream"
+harness = false
+
+[[bench]]
+name = "ringb_stream4"
+harness = false
+
+[[bench]]
+name = "pipeline"
+harness = false

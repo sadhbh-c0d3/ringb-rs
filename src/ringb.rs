@@ -415,6 +415,27 @@ impl<'a, T, const N: usize> RingBStreamReader<'a, T, N> {
             Some(item)
         }
     }
+
+    /// Reserve the next read slot, blocking until data is available.
+    /// Returns the slot index; read it, then call [`Self::commit_read`].
+    pub fn begin_read(&mut self) -> isize {
+        unsafe { self.ringb_read_pos.begin_read() }
+    }
+
+    /// Take the value out of `pos`. Call after [`Self::begin_read`].
+    pub fn read_at(&mut self, pos: isize) -> T {
+        unsafe {
+            self.data
+                .get_at(pos)
+                .take()
+                .expect("ring buffer slot is empty")
+        }
+    }
+
+    /// Commit the reserved read, blocking until earlier readers have committed.
+    pub fn commit_read(&mut self) {
+        unsafe { self.ringb_read_pos.commit_read() }
+    }
 }
 
 impl<'a, T, const N: usize> RingBStreamWriter<'a, T, N> {
@@ -446,5 +467,21 @@ impl<'a, T, const N: usize> RingBStreamWriter<'a, T, N> {
             self.ringb_write_pos.commit_write();
             true
         }
+    }
+
+    /// Reserve the next write slot, blocking until space is available.
+    /// Returns the slot index; write it, then call [`Self::commit_write`].
+    pub fn begin_write(&mut self) -> isize {
+        unsafe { self.ringb_write_pos.begin_write() }
+    }
+
+    /// Write `value` into `pos`. Call after [`Self::begin_write`].
+    pub fn write_at(&mut self, pos: isize, value: T) {
+        unsafe { *self.data.get_at(pos) = Some(value) }
+    }
+
+    /// Commit the reserved write, blocking until earlier writers have committed.
+    pub fn commit_write(&mut self) {
+        unsafe { self.ringb_write_pos.commit_write() }
     }
 }

@@ -366,3 +366,18 @@ fn soft_stream_push_waits_for_pop() {
     assert_eq!(stream.pop(), 1);
     assert_eq!(stream.pop(), 2);
 }
+
+#[path = "../benches/pipeline_common/pipeline.rs"]
+mod pipeline;
+use pipeline::{check_and_print_pipeline, run_pipeline, PipelineScenario};
+
+#[test]
+fn pipeline_test() {
+    const N: usize = 1024;
+
+    let scenario1 = run_pipeline(PipelineScenario::ReadXThenWriteY, N);
+    check_and_print_pipeline("Scenario 1: read X then write Y", &scenario1);
+
+    let scenario2 = run_pipeline(PipelineScenario::BeginWriteYThenReadX, N);
+    check_and_print_pipeline("Scenario 2: begin write Y, read X, commit Y", &scenario2);
+}
