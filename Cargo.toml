@@ -1,0 +1,16 @@
+[package]
+name = "ringb-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+# Print every individual push/pop timing from testing/ringb.rs.
+print-timings = []
+
+[dependencies]
+crossbeam = "0.8.5"
+
+[[test]]
+name = "ringb"
+path = "testing/ringb.rs"
