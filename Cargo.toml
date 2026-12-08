@@ -1,8 +1,13 @@
 [package]
 name = "ringb-rs"
+description = "RingB is Lock-Free implementation of the Ring-Buffer."
 version = "0.1.0"
 edition = "2021"
-publish = false
+repository = "https://github.com/sadhbh-c0d3/ringb-rs"
+# homepage = ""
+# documentation = ""
+license-file = "LICENSE"
+publish = true
 
 [features]
 # Print every individual push/pop timing from testing/ringb.rs.
