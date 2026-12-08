@@ -26,7 +26,7 @@
 //!   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 //!   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //!   SOFTWARE.
-//! 
+//!
 use ringb_rs::{RingB, RingBReadPos, RingBStream, RingBWritePos, SoftRingBStream};
 use std::collections::HashSet;
 use std::sync::Arc;
