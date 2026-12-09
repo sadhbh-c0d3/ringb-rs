@@ -130,3 +130,57 @@ summary `min` / `p5` / `median` / `p95` / `max`, for SPSC, SPMC, MPSC, MPMC.
 Every produced item is consumed exactly once, all items are distinct, and the
 received set equals the produced set. `RingB`, `RingBStream`, and
 `SoftRingBStream` are re-exported at the crate root.
+
+## Bench
+Below is the snapshot of the `cargo bench` results on MacBook Air M2.
+
+Pipeline uses two ring-buffers: thread A stamps current time and writes new
+items to first ring-buffer, then thread B picks them up, stamps current time and
+pushes into second ring-buffer, and then thread C picks them up and stamps
+current time. The `created -> C` show total pipeline time including item creation.
+Results show that first hop took ~124ns, and second hop took ~84ns, while whole
+pipeline took 290ns, which includes item creation and `begin_write()` on first
+ring-buffer.
+
+We need to understand that in real world scenarios, the time intervals between
+items are higher: before first thread writes an item, it needs to process some
+input, and that takes some amount of time. Then once second thread receives
+item, it needs to take some time to process it, say analyse the message, and
+that also takes some amount of time. Here in this benchmark we don't have these
+"busy" delays between each item, and we pass the item straight to next stage, so
+the results may not reflect best the real world scenarios.
+
+Also these results were collected on MacBook Air M2, which isn't exactly
+low-latency hardware.
+
+```
+=== Pipeline Scenario 1: read X then write Y: 16777216 items ===
+created -> A writes X: p5=41ns p25=41ns median=42ns p75=41ns p95=83ns
+A writes X -> B writes Y: p5=84ns p25=125ns median=124ns p75=125ns p95=167ns
+B writes Y -> C receives Y: p5=83ns p25=83ns median=84ns p75=125ns p95=125ns
+created -> C receives Y: p5=250ns p25=250ns median=290ns p75=292ns p95=333ns
+
+=== Pipeline Scenario 2: begin write Y, read X, commit Y: 16777216 items ===
+created -> A writes X: p5=41ns p25=41ns median=42ns p75=41ns p95=83ns
+A writes X -> B writes Y: p5=83ns p25=83ns median=84ns p75=125ns p95=125ns
+B writes Y -> C receives Y: p5=83ns p25=83ns median=84ns p75=84ns p95=125ns
+created -> C receives Y: p5=208ns p25=208ns median=250ns p75=250ns p95=250ns
+     Running benches/ringb_stream.rs (target/release/deps/ringb_stream-e1b3906bed337448)
+note: THREAD_AFFINITY_POLICY not supported (kern_return=46); using USER_INTERACTIVE QoS
+note: THREAD_AFFINITY_POLICY not supported (kern_return=46); using USER_INTERACTIVE QoS
+
+=== RingB Scenario: 2 Threads ===
+writer: 16777216 items in 880921584 ns total, 52.51 ns/item
+reader: 16777216 items in 880935458 ns total, 52.51 ns/item
+     Running benches/ringb_stream4.rs (target/release/deps/ringb_stream4-654fcde151d58a5b)
+note: THREAD_AFFINITY_POLICY not supported (kern_return=46); using USER_INTERACTIVE QoS
+note: THREAD_AFFINITY_POLICY not supported (kern_return=46); using USER_INTERACTIVE QoS
+note: THREAD_AFFINITY_POLICY not supported (kern_return=46); using USER_INTERACTIVE QoS
+note: THREAD_AFFINITY_POLICY not supported (kern_return=46); using USER_INTERACTIVE QoS
+
+=== RingB Scenario: 4 Threads ===
+reader0: 8388608 items in 1306871125 ns total, 155.79 ns/item
+reader1: 8388608 items in 1306977959 ns total, 155.80 ns/item
+writer0: 8388608 items in 1306760125 ns total, 155.78 ns/item
+writer1: 8388608 items in 1306706042 ns total, 155.77 ns/item
+```

@@ -36,7 +36,7 @@ mod common;
 use common::pin_performance_core;
 
 /// Number of slots in the ring; must be a power of two.
-const CAPACITY: usize = 64;
+const CAPACITY: usize = 16;
 /// Total number of items produced (and consumed) across both writers.
 const ITEMS: usize = 16*1024*1024;
 /// Consumer threads.
@@ -70,7 +70,7 @@ fn main() {
     let mut readers = Vec::new();
     for id in 0..NUM_READERS {
         let reader_stream = stream.clone();
-        readers.push(thread::spawn(move || {
+        readers.push(thread::spawn(move || unsafe {
             pin_performance_core(id as i32 + 1);
 
             let mut r = reader_stream.reader();
@@ -93,7 +93,7 @@ fn main() {
     let mut writers = Vec::new();
     for id in 0..NUM_WRITERS {
         let writer_stream = stream.clone();
-        writers.push(thread::spawn(move || {
+        writers.push(thread::spawn(move || unsafe {
             pin_performance_core(NUM_READERS as i32 + id as i32 + 1);
 
             let mut w = writer_stream.writer();

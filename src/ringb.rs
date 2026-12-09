@@ -53,39 +53,34 @@ fn spin_until(mut ready: impl FnMut() -> bool) {
     }
 }
 
-#[cfg_attr(
-    not(any(
-        target_arch = "x86_64",
-        target_arch = "aarch64",
-        target_arch = "arm64ec",
-        target_arch = "powerpc64",
-        target_arch = "arm",
-        target_arch = "mips",
-        target_arch = "mips32r6",
-        target_arch = "mips64",
-        target_arch = "mips64r6",
-        target_arch = "sparc",
-        target_arch = "hexagon",
-        target_arch = "m68k",
-        target_arch = "s390x",
-    )),
-    repr(align(64))
-)]
+/// RingB_rs targets 64-bit architectures such as x86_64, aarch64, powerpc64, where
+/// 128-byte cache line alignment is a standard.
+#[repr(align(128))]
 #[repr(C)]
+pub struct RingBCursor<const N: usize> {
+    next: AtomicIsize,
+    last: AtomicIsize,
+}
+
+impl<const N: usize> RingBCursor<N> {
+    pub fn new() -> Self {
+        Self {
+            next: AtomicIsize::new(-1),
+            last: AtomicIsize::new(-1),
+        }
+    }
+}
+
 pub struct RingB<const N: usize> {
-    next_write_pos: AtomicIsize,
-    last_write_pos: AtomicIsize,
-    next_read_pos: AtomicIsize,
-    last_read_pos: AtomicIsize,
+    write_pos: RingBCursor<N>,
+    read_pos: RingBCursor<N>,
 }
 
 impl<const N: usize> RingB<N> {
     pub fn new() -> Self {
         Self {
-            next_write_pos: AtomicIsize::new(-1),
-            last_write_pos: AtomicIsize::new(-1),
-            next_read_pos: AtomicIsize::new(-1),
-            last_read_pos: AtomicIsize::new(-1),
+            write_pos: RingBCursor::new(),
+            read_pos: RingBCursor::new(),
         }
     }
 }
@@ -106,7 +101,8 @@ impl<const N: usize> RingBWritePos<N> {
     pub unsafe fn available_write(&self) -> isize {
         usize::cast_signed(N).unchecked_add(
             (*self.ringb)
-                .last_read_pos
+                .read_pos
+                .last
                 .load(Ordering::Acquire)
                 .unchecked_sub(self.current_write_pos)
                 .unchecked_add(1),
@@ -115,7 +111,8 @@ impl<const N: usize> RingBWritePos<N> {
 
     pub unsafe fn begin_write(&mut self) -> isize {
         self.current_write_pos = (*self.ringb)
-            .next_write_pos
+            .write_pos
+            .next
             .fetch_add(1, Ordering::Release)
             .unchecked_add(1);
         while self.available_write() < 1 {}
@@ -130,7 +127,8 @@ impl<const N: usize> RingBWritePos<N> {
     /// slot must be committed eventually or it stalls the ring.
     pub unsafe fn poll_begin_write(&mut self) -> isize {
         self.current_write_pos = (*self.ringb)
-            .next_write_pos
+            .write_pos
+            .next
             .fetch_add(1, Ordering::Release)
             .unchecked_add(1);
         self.current_write_pos & usize::cast_signed(N).unchecked_sub(1)
@@ -146,7 +144,7 @@ impl<const N: usize> RingBWritePos<N> {
     /// Returns `None` when the ring is full.
     pub unsafe fn try_begin_write(&mut self) -> Option<isize> {
         loop {
-            let next = (*self.ringb).next_write_pos.load(Ordering::Acquire);
+            let next = (*self.ringb).write_pos.next.load(Ordering::Acquire);
             self.current_write_pos = next.unchecked_add(1);
 
             if self.available_write() < 1 {
@@ -154,7 +152,8 @@ impl<const N: usize> RingBWritePos<N> {
             }
 
             if (*self.ringb)
-                .next_write_pos
+                .write_pos
+                .next
                 .compare_exchange(
                     next,
                     self.current_write_pos,
@@ -172,7 +171,8 @@ impl<const N: usize> RingBWritePos<N> {
     pub unsafe fn commit_write(&mut self) {
         let last_write_pos = self.current_write_pos.unchecked_sub(1);
         while (*self.ringb)
-            .last_write_pos
+            .write_pos
+            .last
             .compare_exchange(
                 last_write_pos,
                 last_write_pos.unchecked_add(1),
@@ -189,7 +189,8 @@ impl<const N: usize> RingBWritePos<N> {
     pub unsafe fn poll_commit_write(&mut self) -> bool {
         let last_write_pos = self.current_write_pos.unchecked_sub(1);
         (*self.ringb)
-            .last_write_pos
+            .write_pos
+            .last
             .compare_exchange(
                 last_write_pos,
                 last_write_pos.unchecked_add(1),
@@ -215,7 +216,8 @@ impl<const N: usize> RingBReadPos<N> {
 
     pub unsafe fn available_read(&self) -> isize {
         (*self.ringb)
-            .last_write_pos
+            .write_pos
+            .last
             .load(Ordering::Acquire)
             .unchecked_sub(self.current_read_pos)
             .unchecked_add(1)
@@ -223,7 +225,8 @@ impl<const N: usize> RingBReadPos<N> {
 
     pub unsafe fn begin_read(&mut self) -> isize {
         self.current_read_pos = (*self.ringb)
-            .next_read_pos
+            .read_pos
+            .next
             .fetch_add(1, Ordering::Release)
             .unchecked_add(1);
         while self.available_read() < 1 {}
@@ -238,7 +241,8 @@ impl<const N: usize> RingBReadPos<N> {
     /// must be committed eventually or it stalls the ring.
     pub unsafe fn poll_begin_read(&mut self) -> isize {
         self.current_read_pos = (*self.ringb)
-            .next_read_pos
+            .read_pos
+            .next
             .fetch_add(1, Ordering::Release)
             .unchecked_add(1);
         self.current_read_pos & usize::cast_signed(N).unchecked_sub(1)
@@ -254,7 +258,7 @@ impl<const N: usize> RingBReadPos<N> {
     /// Returns `None` when the ring is empty.
     pub unsafe fn try_begin_read(&mut self) -> Option<isize> {
         loop {
-            let next = (*self.ringb).next_read_pos.load(Ordering::Acquire);
+            let next = (*self.ringb).read_pos.next.load(Ordering::Acquire);
             self.current_read_pos = next.unchecked_add(1);
 
             if self.available_read() < 1 {
@@ -262,7 +266,8 @@ impl<const N: usize> RingBReadPos<N> {
             }
 
             if (*self.ringb)
-                .next_read_pos
+                .read_pos
+                .next
                 .compare_exchange(
                     next,
                     self.current_read_pos,
@@ -280,7 +285,8 @@ impl<const N: usize> RingBReadPos<N> {
     pub unsafe fn commit_read(&mut self) {
         let last_read_pos = self.current_read_pos - 1;
         while (*self.ringb)
-            .last_read_pos
+            .read_pos
+            .last
             .compare_exchange(
                 last_read_pos,
                 last_read_pos + 1,
@@ -297,7 +303,8 @@ impl<const N: usize> RingBReadPos<N> {
     pub unsafe fn poll_commit_read(&mut self) -> bool {
         let last_read_pos = self.current_read_pos.unchecked_sub(1);
         (*self.ringb)
-            .last_read_pos
+            .read_pos
+            .last
             .compare_exchange(
                 last_read_pos,
                 last_read_pos.unchecked_add(1),
@@ -418,23 +425,21 @@ impl<'a, T, const N: usize> RingBStreamReader<'a, T, N> {
 
     /// Reserve the next read slot, blocking until data is available.
     /// Returns the slot index; read it, then call [`Self::commit_read`].
-    pub fn begin_read(&mut self) -> isize {
-        unsafe { self.ringb_read_pos.begin_read() }
+    pub unsafe fn begin_read(&mut self) -> isize {
+        self.ringb_read_pos.begin_read()
     }
 
     /// Take the value out of `pos`. Call after [`Self::begin_read`].
-    pub fn read_at(&mut self, pos: isize) -> T {
-        unsafe {
-            self.data
-                .get_at(pos)
-                .take()
-                .expect("ring buffer slot is empty")
-        }
+    pub unsafe fn read_at(&mut self, pos: isize) -> T {
+        self.data
+            .get_at(pos)
+            .take()
+            .expect("ring buffer slot is empty")
     }
 
     /// Commit the reserved read, blocking until earlier readers have committed.
-    pub fn commit_read(&mut self) {
-        unsafe { self.ringb_read_pos.commit_read() }
+    pub unsafe fn commit_read(&mut self) {
+        self.ringb_read_pos.commit_read()
     }
 }
 
@@ -471,17 +476,17 @@ impl<'a, T, const N: usize> RingBStreamWriter<'a, T, N> {
 
     /// Reserve the next write slot, blocking until space is available.
     /// Returns the slot index; write it, then call [`Self::commit_write`].
-    pub fn begin_write(&mut self) -> isize {
-        unsafe { self.ringb_write_pos.begin_write() }
+    pub unsafe fn begin_write(&mut self) -> isize {
+        self.ringb_write_pos.begin_write()
     }
 
     /// Write `value` into `pos`. Call after [`Self::begin_write`].
-    pub fn write_at(&mut self, pos: isize, value: T) {
-        unsafe { *self.data.get_at(pos) = Some(value) }
+    pub unsafe fn write_at(&mut self, pos: isize, value: T) {
+        *self.data.get_at(pos) = Some(value)
     }
 
     /// Commit the reserved write, blocking until earlier writers have committed.
-    pub fn commit_write(&mut self) {
-        unsafe { self.ringb_write_pos.commit_write() }
+    pub unsafe fn commit_write(&mut self) {
+        self.ringb_write_pos.commit_write()
     }
 }

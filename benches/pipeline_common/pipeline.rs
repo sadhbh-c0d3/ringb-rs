@@ -28,14 +28,14 @@ pub enum PipelineScenario {
 }
 
 pub fn run_pipeline(scenario: PipelineScenario, n: usize) -> Vec<PipelineItem> {
-    const CAPACITY: usize = 64;
+    const CAPACITY: usize = 16;
 
     let x = RingBStream::<PipelineItem, CAPACITY>::new();
     let y = RingBStream::<PipelineItem, CAPACITY>::new();
     let start = Instant::now();
 
     let x_a = x.clone();
-    let a = thread::spawn(move || {
+    let a = thread::spawn(move || unsafe {
         let mut w_x = x_a.writer();
 
         for _ in 0..n {
@@ -48,6 +48,7 @@ pub fn run_pipeline(scenario: PipelineScenario, n: usize) -> Vec<PipelineItem> {
             item.a_writes_x = pipeline_now(start); // A writes to X
             w_x.write_at(pos_x, item);
             w_x.commit_write(); // commit_write X
+            thread::yield_now();
         }
     });
 
@@ -58,7 +59,7 @@ pub fn run_pipeline(scenario: PipelineScenario, n: usize) -> Vec<PipelineItem> {
         let mut w_y = y_b.writer();
 
         match scenario {
-            PipelineScenario::ReadXThenWriteY => {
+            PipelineScenario::ReadXThenWriteY => unsafe {
                 for _ in 0..n {
                     // Scenario 1: read X, *then* write Y.
                     let pos_x = r_x.begin_read();
@@ -70,8 +71,8 @@ pub fn run_pipeline(scenario: PipelineScenario, n: usize) -> Vec<PipelineItem> {
                     w_y.write_at(pos_y, item);
                     w_y.commit_write();
                 }
-            }
-            PipelineScenario::BeginWriteYThenReadX => {
+            },
+            PipelineScenario::BeginWriteYThenReadX => unsafe {
                 for _ in 0..n {
                     // Scenario 2: begin write Y, read X, then commit Y.
                     let pos_y = w_y.begin_write();
@@ -83,12 +84,12 @@ pub fn run_pipeline(scenario: PipelineScenario, n: usize) -> Vec<PipelineItem> {
                     w_y.commit_write();
                     r_x.commit_read();
                 }
-            }
+            },
         }
     });
 
     let y_c = y.clone();
-    let c = thread::spawn(move || {
+    let c = thread::spawn(move || unsafe {
         let mut r_y = y_c.reader();
         let mut items = Vec::with_capacity(n);
 

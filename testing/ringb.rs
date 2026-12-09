@@ -27,8 +27,11 @@
 //!   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //!   SOFTWARE.
 //!
-use ringb_rs::{RingB, RingBReadPos, RingBStream, RingBWritePos, SoftRingBStream};
+#[cfg(feature = "softringb")]
+use ringb_rs::SoftRingBStream;
+use ringb_rs::{RingB, RingBReadPos, RingBStream, RingBWritePos};
 use std::collections::HashSet;
+#[cfg(feature = "softringb")]
 use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
@@ -311,6 +314,7 @@ fn polling_commit_waits_for_earlier_writers() {
     }
 }
 
+#[cfg(feature = "softringb")]
 #[test]
 fn soft_stream_try_operations_do_not_block() {
     let stream = SoftRingBStream::<i32, 2>::new();
@@ -324,6 +328,7 @@ fn soft_stream_try_operations_do_not_block() {
     assert_eq!(stream.try_pop(), None);
 }
 
+#[cfg(feature = "softringb")]
 #[test]
 fn soft_stream_pop_waits_for_push() {
     use std::sync::mpsc;
@@ -348,6 +353,7 @@ fn soft_stream_pop_waits_for_push() {
     worker.join().unwrap();
 }
 
+#[cfg(feature = "softringb")]
 #[test]
 fn soft_stream_push_waits_for_pop() {
     let stream = Arc::new(SoftRingBStream::<i32, 2>::new());

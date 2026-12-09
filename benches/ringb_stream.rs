@@ -36,7 +36,7 @@ mod common;
 use common::pin_performance_core;
 
 /// Number of slots in the ring; must be a power of two.
-const CAPACITY: usize = 64;
+const CAPACITY: usize = 16;
 /// Number of items the writer produces; the reader consumes all of them.
 const ITEMS: usize = 16 * 1024 * 1024;
 
@@ -53,7 +53,7 @@ fn main() {
     let writer_stream = stream.clone();
 
     // Reader thread: own `RingBStreamReader` from `reader()`.
-    let reader = thread::spawn(move || {
+    let reader = thread::spawn(move || unsafe {
         pin_performance_core(1);
 
         let mut r = reader_stream.reader();
@@ -73,7 +73,7 @@ fn main() {
     });
 
     // Writer thread: own `RingBStreamWriter` from `writer()`.
-    let writer = thread::spawn(move || {
+    let writer = thread::spawn(move || unsafe {
         pin_performance_core(2);
 
         let mut w = writer_stream.writer();

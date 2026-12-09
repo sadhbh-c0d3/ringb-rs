@@ -28,9 +28,12 @@
 //! SOFTWARE.
 
 pub mod ringb;
+#[cfg(feature = "softringb")]
 pub mod softringb;
 
 pub use ringb::{
     RingB, RingBReadPos, RingBStream, RingBStreamReader, RingBStreamWriter, RingBWritePos,
 };
+
+#[cfg(feature = "softringb")]
 pub use softringb::SoftRingBStream;
