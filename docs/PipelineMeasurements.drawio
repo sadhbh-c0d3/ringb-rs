@@ -1,0 +1,169 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.8 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.8">
+  <diagram name="Page-1" id="1khafnNJ4nIWGFtq6fGI">
+    <mxGraphModel dx="1312" dy="1647" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-54" value="" style="rounded=0;whiteSpace=wrap;html=1;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="-280" width="1040" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-18" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="480" y="-80" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="120" y="-80" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-7" value="&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;250 ns&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;cost of 4x measurements is: ~168 ns&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;so the actual total time excluding measurements is: ~82 ns&lt;/font&gt;&lt;/div&gt;" style="endArrow=open;startArrow=open;html=1;rounded=0;endFill=0;startFill=0;strokeWidth=2;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry x="0.0278" y="-10" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="140" y="330" as="sourcePoint" />
+            <mxPoint x="960" y="330" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-9" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="239.99" y="240" as="sourcePoint" />
+            <mxPoint x="239.37" y="-120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-14" value="" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=7.5;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="-100" width="40" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-19" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="840" y="-80" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-33" value="" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=7.5;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="760" y="-100" width="40" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-20" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;begin_write()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f8cecc;strokeColor=#b85450;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.9231" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="500" y="-50" as="sourcePoint" />
+            <mxPoint x="760" y="-50" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-30" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;begin_read()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#d5e8d4;strokeColor=#82b366;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.8316" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="440" y="-10" as="sourcePoint" />
+            <mxPoint x="600" y="-10" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-29" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;read_at() : process data : write_at()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f5f5f5;strokeColor=#666666;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=center;startArrow=block;startWidth=22;startSize=11.17;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="760" y="40" as="sourcePoint" />
+            <mxPoint x="440" y="40" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-34" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;begin_write()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f8cecc;strokeColor=#b85450;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.9231" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="140" y="-50" as="sourcePoint" />
+            <mxPoint x="400" y="-50" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-24" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;produce data: write_at()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f5f5f5;strokeColor=#666666;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.8158" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="-10" as="sourcePoint" />
+            <mxPoint x="400" y="-10" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-27" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;commit_read&lt;/span&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#d5e8d4;strokeColor=#82b366;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=right;" edge="1" parent="1">
+          <mxGeometry x="-0.8194" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="710" y="120" as="sourcePoint" />
+            <mxPoint x="440" y="120" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-38" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;begin_read()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#d5e8d4;strokeColor=#82b366;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.825" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="800" y="-20" as="sourcePoint" />
+            <mxPoint x="960" y="-20" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-39" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;consume data: read_at()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f5f5f5;strokeColor=#666666;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=right;" edge="1" parent="1">
+          <mxGeometry x="-0.875" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="960" y="90" as="sourcePoint" />
+            <mxPoint x="800" y="90" as="targetPoint" />
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-42" value="&lt;h1 style=&quot;font-size: 48px; line-height: 20%;&quot;&gt;Three-Stage Pipeline&lt;/h1&gt;&lt;div style=&quot;line-height: 50%;&quot;&gt;&lt;font face=&quot;inter medium&quot; style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;RingB_rs&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=48;fontFamily=inter thin;" vertex="1" parent="1">
+          <mxGeometry x="320" y="-230" width="593" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-43" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="599" y="240" as="sourcePoint" />
+            <mxPoint x="599.38" y="-120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-46" value="&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;84 - 125 ns&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;cost of 2x measurements is: 82 ns&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;so the actual latency is: 0..43 ns&lt;/font&gt;&lt;/div&gt;" style="endArrow=open;startArrow=open;html=1;rounded=0;endFill=0;startFill=0;strokeWidth=2;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry y="-10" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="240" y="240" as="sourcePoint" />
+            <mxPoint x="600" y="240" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-47" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="140" y="360" as="sourcePoint" />
+            <mxPoint x="140" y="-120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-48" value="&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;42 ns&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;cost of 1x&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;measurement&lt;/font&gt;&lt;/div&gt;" style="endArrow=open;startArrow=open;html=1;rounded=0;endFill=0;startFill=0;strokeWidth=2;labelBorderColor=none;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry y="-10" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="140" y="240" as="sourcePoint" />
+            <mxPoint x="240" y="240" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-49" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;commit_read&lt;/span&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#d5e8d4;strokeColor=#82b366;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=right;" edge="1" parent="1">
+          <mxGeometry x="-0.6667" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="980" y="130" as="sourcePoint" />
+            <mxPoint x="800" y="130" as="targetPoint" />
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-50" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;commit_write()&lt;/span&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f8cecc;strokeColor=#b85450;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.8333" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="80" as="sourcePoint" />
+            <mxPoint x="760" y="80" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-51" value="&lt;div style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;commit_write()&lt;/span&gt;&lt;/div&gt;" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=26;endSize=11.17;endWidth=22;fillColor=#f8cecc;strokeColor=#b85450;labelBackgroundColor=none;fontFamily=Monaco;fontSize=10;align=left;" edge="1" parent="1">
+          <mxGeometry x="-0.8235" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="240" y="30" as="sourcePoint" />
+            <mxPoint x="400" y="30" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-10" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="959" y="360" as="sourcePoint" />
+            <mxPoint x="959.38" y="-120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-53" value="&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;84 - 125 ns&lt;br&gt;&lt;br&gt;cost of 2x measurements: 82 ns&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Monaco&quot; style=&quot;font-size: 14px;&quot;&gt;so the actual latency is 0..43 ns&lt;/font&gt;&lt;/div&gt;" style="endArrow=open;startArrow=open;html=1;rounded=0;endFill=0;startFill=0;strokeWidth=2;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry y="-10" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="240" as="sourcePoint" />
+            <mxPoint x="960" y="240" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-58" value="Take&lt;div&gt;Initial&lt;div&gt;Measurement&lt;/div&gt;&lt;/div&gt;" style="html=1;verticalLabelPosition=bottom;align=left;labelBackgroundColor=none;verticalAlign=top;strokeWidth=2;strokeColor=#0080F0;shadow=0;dashed=0;shape=mxgraph.ios7.icons.stopwatch;fontFamily=Monaco;" vertex="1" parent="1">
+          <mxGeometry x="150" y="25.9" width="80" height="78.2" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-63" value="&lt;div style=&quot;line-height: 150%; font-size: 14px;&quot;&gt;Median of the total measured latency was 250 ns, where 168 ns appear attributed to 4x measurements themselves,&lt;/div&gt;&lt;div style=&quot;line-height: 150%; font-size: 14px;&quot;&gt;leaving the remaining 82 ns as the cost of the pipeline. Therefore typically a single hop in this pipeline takes ~41 ns.&lt;/div&gt;&lt;div style=&quot;line-height: 150%; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-size: 14px;&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 14px; line-height: 150%;&quot;&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Measurements were taken on MacBook Air M2.&amp;nbsp;&lt;/span&gt;You values may vary depending on the machine and other conditions.&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=inter medium;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="140" y="405" width="810" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="HR4eSW9dY2ERjjRR6LFk-65" value="Print&lt;div&gt;Results&lt;/div&gt;" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#4495D1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=left;outlineConnect=0;shape=mxgraph.veeam.2d.report;fontFamily=Monaco;" vertex="1" parent="1">
+          <mxGeometry x="990" y="30" width="60" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

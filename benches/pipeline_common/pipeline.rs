@@ -39,12 +39,13 @@ pub fn run_pipeline(scenario: PipelineScenario, n: usize) -> Vec<PipelineItem> {
         let mut w_x = x_a.writer();
 
         for _ in 0..n {
+            let pos_x = w_x.begin_write(); // begin_write X
             let mut item = PipelineItem {
-                created: pipeline_now(start),
+                created: 0,
                 ..Default::default()
             };
 
-            let pos_x = w_x.begin_write(); // begin_write X
+            item.created = pipeline_now(start); // Initial timestamp (to measure how much taking timestamp itself costs)
             item.a_writes_x = pipeline_now(start); // A writes to X
             w_x.write_at(pos_x, item);
             w_x.commit_write(); // commit_write X

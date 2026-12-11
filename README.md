@@ -5,6 +5,8 @@ wrapper. Rust port of [`ntringb.h`](https://github.com/sadhbh-c0d3/lock-free/blo
 synchronous begin/commit calls
 and a polling (coroutine-style) protocol.
 
+<img src="./docs/PipelineMeasurements.png">
+
 ## Contents
 
 - `src/ringb.rs` — `RingB`, `RingBWritePos`, `RingBReadPos`, `RingBStream`,
